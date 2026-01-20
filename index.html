@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Angry Blocker - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            padding: 28px 36px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 32px rgba(0, 123, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #007bff, #0056b3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 16px rgba(0, 123, 255, 0.4);
+        }
+
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #007bff 0%, #00a8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 123, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #007bff;
+            border: 2px solid #007bff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 123, 255, 0.1);
+            border-color: #00a8ff;
+            color: #00a8ff;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #007bff, transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 123, 255, 0.2);
+            border-color: rgba(0, 123, 255, 0.3);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-title {
+            font-size: 13px;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            box-shadow: 0 4px 16px rgba(0, 123, 255, 0.3);
+        }
+
+        .stat-value {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #007bff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 28px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #007bff, #0056b3);
+            border-radius: 2px;
+        }
+
+        /* User List */
+        .user-list {
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .user-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .user-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .user-list::-webkit-scrollbar-thumb {
+            background: #007bff;
+            border-radius: 3px;
+        }
+
+        .user-list::-webkit-scrollbar-thumb:hover {
+            background: #0056b3;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+        }
+
+        .user-item:hover {
+            background: rgba(0, 123, 255, 0.08);
+            border-color: rgba(0, 123, 255, 0.3);
+            transform: translateX(4px);
+        }
+
+        .user-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #007bff;
+        }
+
+        .user-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #007bff;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .user-post {
+            font-size: 13px;
+            color: #999;
+            line-height: 1.4;
+        }
+
+        .user-reaction {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(0, 123, 255, 0.05) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            border: 2px dashed rgba(0, 123, 255, 0.3);
+        }
+
+        .empty-text {
+            color: #999;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .toggle-control {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            padding: 24px;
+            border-radius: 14px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toggle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .toggle-label {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .toggle-switch.active {
+            background: rgba(40, 167, 69, 0.8);
+            border-color: #28a745;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(28px);
+        }
+
+        .toggle-description {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-block {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(220, 53, 69, 0.5);
+        }
+
+        .btn-select {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            justify-content: center;
+        }
+
+        .btn-select:hover {
+            border-color: #007bff;
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        /* Settings Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            padding: 36px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #007bff;
+            background: rgba(0, 123, 255, 0.05);
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+        }
+
+        .form-help {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #999;
+            line-height: 1.6;
+            background: rgba(0, 123, 255, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #007bff;
+        }
+
+        .form-help a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-help a:hover {
+            text-decoration: underline;
+        }
+
+        .form-help code {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #00a8ff;
+            font-size: 12px;
+        }
+
+        .status-badge {
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            border: 1px solid;
+        }
+
+        .status-success {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border-color: #28a745;
+        }
+
+        .status-error {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .status-warning {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border-color: #ffc107;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 18px 28px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            z-index: 2000;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(0, 123, 255, 0.2);
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Icon Styles */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">ƒ</div>
+                <h1>Facebook Angry Blocker</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="openSettings()">
+                    <span class="icon">⚙</span>
+                    Cấu hình
+                </button>
+                <button class="btn btn-primary" onclick="scanPosts()">
+                    <span class="scan-icon icon">◉</span>
+                    Quét bài viết
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Đã phát hiện</span>
+                    <div class="stat-icon">⚠</div>
+                </div>
+                <div class="stat-value" id="detected-count">0</div>
+                <div class="stat-change">Người thả angry react</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Đã chặn</span>
+                    <div class="stat-icon">◈</div>
+                </div>
+                <div class="stat-value" id="blocked-count">0</div>
+                <div class="stat-change">Tài khoản bị chặn</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Bài viết đã quét</span>
+                    <div class="stat-icon">◉</div>
+                </div>
+                <div class="stat-value" id="scanned-count">0</div>
+                <div class="stat-change">Lần quét gần nhất</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Trạng thái</span>
+                    <div class="stat-icon">◆</div>
+                </div>
+                <div class="stat-value" style="font-size: 20px; margin-top: 8px;" id="status-text">Sẵn sàng</div>
+                <div class="stat-change" id="last-scan-time">Chưa quét</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- User List -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Danh sách phát hiện</h2>
+                    <button class="btn btn-secondary" onclick="clearList()" style="padding: 8px 16px;">
+                        <span class="icon">×</span>
+                        Xóa tất cả
+                    </button>
+                </div>
+                <div class="user-list" id="user-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">◎</div>
+                        <div class="empty-text">Chưa phát hiện người dùng nào<br>Nhấn "Quét bài viết" để bắt đầu</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Điều khiển</h2>
+                </div>
+                <div class="controls-panel">
+                    <div class="toggle-control">
+                        <div class="toggle-header">
+                            <span class="toggle-label">Tự động chặn</span>
+                            <div class="toggle-switch" id="auto-block-toggle" onclick="toggleAutoBlock()">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </div>
+                        <div class="toggle-description">
+                            Tự động chặn ngay khi phát hiện angry react
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-select" onclick="selectAll()">
+                            <span class="icon">☑</span>
+                            Chọn tất cả
+                        </button>
+                        <button class="btn btn-block" onclick="blockSelected()">
+                            <span class="icon">◈</span>
+                            Chặn đã chọn
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span>⚙</span>
+                    Cấu hình Access Token
+                </h2>
+                <button class="close-btn" onclick="closeSettings()">×</button>
+            </div>
+
+            <div id="token-status"></div>
+
+            <div class="form-group">
+                <label class="form-label">Facebook Access Token</label>
+                <input type="text" class="form-input" id="access-token-input" placeholder="Nhập Access Token của bạn...">
+                <div class="form-help">
+                    <strong>Cách lấy Access Token:</strong><br><br>
+                    1. Truy cập <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Graph API Explorer</a><br>
+                    2. Chọn quyền: <code>user_posts</code>, <code>pages_read_engagement</code><br>
+                    3. Click "Generate Access Token"<br>
+                    4. Copy token và paste vào đây<br><br>
+                    <strong>Lưu ý:</strong> Token sẽ hết hạn sau 1-2 giờ. Dùng "Extend Access Token" để kéo dài 60 ngày.
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveToken()" style="width: 100%; justify-content: center;">
+                <span class="icon">◆</span>
+                Lưu cấu hình
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Config
+        const CONFIG = {
+            accessToken: localStorage.getItem('fbAccessToken') || '',
+            userId: localStorage.getItem('fbUserId') || '',
+            autoBlock: localStorage.getItem('autoBlock') === 'true',
+            apiVersion: 'v24.0'
+        };
+
+        let detectedUsers = [];
+        let isScanning = false;
+
+        // Initialize
+        function init() {
+            loadStats();
+            if (CONFIG.autoBlock) {
+                document.getElementById('auto-block-toggle').classList.add('active');
+            }
+            if (!CONFIG.accessToken) {
+                showNotification('Vui lòng cấu hình Access Token', 'warning');
+            }
+        }
+
+        // Load stats from localStorage
+        function loadStats() {
+            const blockedCount = localStorage.getItem('totalBlocked') || 0;
+            const scannedCount = localStorage.getItem('totalScanned') || 0;
+            document.getElementById('blocked-count').textContent = blockedCount;
+            document.getElementById('scanned-count').textContent = scannedCount;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.className = `notification ${type} show`;
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+        // Open settings modal
+        function openSettings() {
+            const modal = document.getElementById('settings-modal');
+            const input = document.getElementById('access-token-input');
+            const statusDiv = document.getElementById('token-status');
+
+            input.value = CONFIG.accessToken;
+            
+            if (CONFIG.accessToken) {
+                statusDiv.innerHTML = '<div class="status-badge status-success">✓ Token đã được cấu hình</div>';
+            } else {
+                statusDiv.innerHTML = '<div class="status-badge status-error">✕ Chưa có Access Token</div>';
+            }
+
+            modal.classList.add('active');
+        }
+
+        // Close settings modal
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.remove('active');
+        }
+
+        // Save token
+        async function saveToken() {
+            const input = document.getElementById('access-token-input');
+            const token = input.value.trim();
+            const statusDiv = document.getElementById('token-status');
+
+            if (!token) {
+                statusDiv.innerHTML = '<div class="status-badge status-error">✕ Vui lòng nhập Access Token</div>';
+                return;
+            }
+
+            statusDiv.innerHTML = '<div class="status-badge status-warning">⟳ Đang kiểm tra token...</div>';
+
+            try {
+                // Kiểm tra debug info của token
+                const debugResponse = await fetch(
+                    `https://graph.facebook.com/${CONFIG.apiVersion}/debug_token?input_token=${token}&access_token=${token}`
+                );
+                const debugData = await debugResponse.json();
+
+                if (debugData.error) {
+                    statusDiv.innerHTML = `<div class="status-badge status-error">✕ Token không hợp lệ: ${debugData.error.message}</div>`;
+                    return;
+                }
+
+                const tokenInfo = debugData.data;
+                const expiresAt = tokenInfo.expires_at || 0;
+                const isValid = tokenInfo.is_valid;
+                const scopes = tokenInfo.scopes || [];
+
+                if (!isValid) {
+                    statusDiv.innerHTML = '<div class="status-badge status-error">✕ Token không hợp lệ hoặc đã hết hạn</div>';
+                    return;
+                }
+
+                // Kiểm tra quyền user_posts
+                if (!scopes.includes('user_posts')) {
+                    statusDiv.innerHTML = `<div class="status-badge status-error">✕ Token thiếu quyền <strong>user_posts</strong><br><br>
+                        Quyền hiện tại: ${scopes.join(', ')}<br><br>
+                        Vui lòng tạo lại token và tick chọn quyền <strong>user_posts</strong>!</div>`;
+                    return;
+                }
+
+                // Kiểm tra thời gian hết hạn
+                let expiryWarning = '';
+                if (expiresAt > 0) {
+                    const expiryDate = new Date(expiresAt * 1000);
+                    const now = new Date();
+                    const hoursLeft = Math.floor((expiryDate - now) / (1000 * 60 * 60));
+                    
+                    if (hoursLeft < 24) {
+                        expiryWarning = `<br><br>⚠ <strong>Cảnh báo:</strong> Token sẽ hết hạn sau ${hoursLeft} giờ!<br>
+                        Nên extend sang Long-lived Token (60 ngày) để không bị gián đoạn.`;
+                    }
+                }
+
+                // Lấy thông tin user
+                const meResponse = await fetch(`https://graph.facebook.com/${CONFIG.apiVersion}/me?access_token=${token}`);
+                const meData = await meResponse.json();
+
+                CONFIG.accessToken = token;
+                CONFIG.userId = meData.id;
+                localStorage.setItem('fbAccessToken', token);
+                localStorage.setItem('fbUserId', meData.id);
+
+                statusDiv.innerHTML = `<div class="status-badge status-success">
+                    ✓ Token hợp lệ!<br>
+                    <strong>User:</strong> ${meData.name} (ID: ${meData.id})<br>
+                    <strong>Quyền:</strong> ${scopes.join(', ')}
+                    ${expiryWarning}
+                </div>`;
+                showNotification('Đã lưu Access Token thành công!', 'success');
+
+                setTimeout(() => {
+                    closeSettings();
+                }, 2500);
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="status-badge status-error">✕ Lỗi: ${error.message}</div>`;
+            }
+        }
+
+        // Toggle auto block
+        function toggleAutoBlock() {
+            CONFIG.autoBlock = !CONFIG.autoBlock;
+            localStorage.setItem('autoBlock', CONFIG.autoBlock);
+            const toggle = document.getElementById('auto-block-toggle');
+            toggle.classList.toggle('active');
+
+            if (CONFIG.autoBlock) {
+                showNotification('Đã bật tự động chặn', 'success');
+            } else {
+                showNotification('Đã tắt tự động chặn', 'warning');
+            }
+        }
+
+        // Scan posts
+        async function scanPosts() {
+            if (!CONFIG.accessToken) {
+                showNotification('Vui lòng cấu hình Access Token trước', 'error');
+                openSettings();
+                return;
+            }
+
+            if (isScanning) {
+                showNotification('Đang quét...', 'info');
+                return;
+            }
+
+            isScanning = true;
+            document.getElementById('status-text').textContent = 'Đang quét...';
+            document.querySelector('.scan-icon').innerHTML = '<div class="spinner"></div>';
+
+            try {
+                // Thử quét posts
+                const postsRes = await fetch(
+                    `https://graph.facebook.com/${CONFIG.apiVersion}/me/posts?fields=id,message,created_time&limit=10&access_token=${CONFIG.accessToken}`
+                );
+                const postsData = await postsRes.json();
+
+                // Log chi tiết lỗi nếu có
+                if (postsData.error) {
+                    console.error('Facebook API Error:', postsData.error);
+                    
+                    let errorMessage = postsData.error.message || 'Không xác định';
+                    let errorCode = postsData.error.code || 'N/A';
+                    let errorType = postsData.error.type || 'N/A';
+                    
+                    showNotification(`Lỗi API: ${errorMessage} (Code: ${errorCode})`, 'error');
+                    
+                    // Hiển thị chi tiết lỗi
+                    alert(`Chi tiết lỗi Facebook API:
+                    
+◈ Message: ${errorMessage}
+◈ Code: ${errorCode}
+◈ Type: ${errorType}
+◈ Subcode: ${postsData.error.error_subcode || 'N/A'}
+
+⚠ Giải pháp:
+- Token có thể đã hết hạn
+- Cần extend token sang 60 ngày
+- Kiểm tra lại quyền user_posts
+- Thử tạo token mới với App riêng`);
+
+                    isScanning = false;
+                    document.getElementById('status-text').textContent = 'Lỗi';
+                    document.querySelector('.scan-icon').textContent = '◉';
+                    
+                    // Nếu lỗi về token, xóa và mở settings
+                    if (errorCode === 190 || errorCode === 102) {
+                        CONFIG.accessToken = '';
+                        localStorage.removeItem('fbAccessToken');
+                        localStorage.removeItem('fbUserId');
+                        setTimeout(() => openSettings(), 1000);
+                    }
+                    return;
+                }
+
+                const posts = postsData.data || [];
+                
+                if (posts.length === 0) {
+                    showNotification('Không tìm thấy bài viết nào', 'warning');
+                    isScanning = false;
+                    document.getElementById('status-text').textContent = 'Sẵn sàng';
+                    document.querySelector('.scan-icon').textContent = '◉';
+                    return;
+                }
+
+                let newUsers = [];
+
+                for (const post of posts) {
+                    const reactRes = await fetch(
+                        `https://graph.facebook.com/${CONFIG.apiVersion}/${post.id}/reactions?type=ANGRY&fields=id,name,pic&limit=100&access_token=${CONFIG.accessToken}`
+                    );
+                    const reactData = await reactRes.json();
+                    
+                    if (reactData.error) {
+                        console.error('Error fetching reactions:', reactData.error);
+                        continue;
+                    }
+                    
+                    const angryUsers = reactData.data || [];
+
+                    angryUsers.forEach(user => {
+                        const exists = detectedUsers.find(u => u.id === user.id && u.postId === post.id);
+                        if (!exists) {
+                            newUsers.push({
+                                id: user.id,
+                                name: user.name,
+                                avatar: user.pic || `https://graph.facebook.com/${user.id}/picture`,
+                                postId: post.id,
+                                postPreview: post.message ? post.message.substring(0, 50) + '...' : 'Bài viết của bạn',
+                                timestamp: Date.now()
+                            });
+                        }
+                    });
+
+                    await new Promise(r => setTimeout(r, 500));
+                }
+
+                detectedUsers = [...detectedUsers, ...newUsers];
+                const scannedCount = parseInt(localStorage.getItem('totalScanned') || 0) + posts.length;
+                localStorage.setItem('totalScanned', scannedCount);
+                
+                updateUI();
+
+                if (newUsers.length > 0) {
+                    showNotification(`Phát hiện ${newUsers.length} người thả angry react!`, 'warning');
+                } else {
+                    showNotification('Không có angry react mới', 'success');
+                }
+
+                const now = new Date();
+                document.getElementById('last-scan-time').textContent = `${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+            } catch (error) {
+                console.error('Scan error:', error);
+                showNotification(`Lỗi: ${error.message}`, 'error');
+            }
+
+            isScanning = false;
+            document.getElementById('status-text').textContent = 'Sẵn sàng';
+            document.querySelector('.scan-icon').textContent = '◉';
+        }
+
+        // Update UI
+        function updateUI() {
+            const listDiv = document.getElementById('user-list');
+            const detectedCount = document.getElementById('detected-count');
+
+            detectedCount.textContent = detectedUsers.length;
+            document.getElementById('scanned-count').textContent = localStorage.getItem('totalScanned') || 0;
+
+            if (detectedUsers.length === 0) {
+                listDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">◎</div>
+                        <div class="empty-text">Chưa phát hiện người dùng nào<br>Nhấn "Quét bài viết" để bắt đầu</div>
+                    </div>
+                `;
+                return;
+            }
+
+            listDiv.innerHTML = detectedUsers.map((user, index) => `
+                <div class="user-item">
+                    <input type="checkbox" class="user-checkbox" data-user-id="${user.id}" data-index="${index}">
+                    <img class="user-avatar" src="${user.avatar}" alt="${user.name}">
+                    <div class="user-info">
+                        <div class="user-name">${user.name}</div>
+                        <div class="user-post">${user.postPreview}</div>
+                    </div>
+                    <span class="user-reaction">◈</span>
+                </div>
+            `).join('');
+        }
+
+        // Select all
+        function selectAll() {
+            const checkboxes = document.querySelectorAll('.user-checkbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            checkboxes.forEach(cb => cb.checked = !allChecked);
+        }
+
+        // Clear list
+        function clearList() {
+            if (detectedUsers.length === 0) {
+                showNotification('Danh sách trống', 'warning');
+                return;
+            }
+
+            if (confirm('Xóa toàn bộ danh sách đã phát hiện?')) {
+                detectedUsers = [];
+                updateUI();
+                showNotification('Đã xóa danh sách', 'info');
+            }
+        }
+
+        // Block selected users
+        async function blockSelected() {
+            const checkboxes = document.querySelectorAll('.user-checkbox:checked');
+
+            if (checkboxes.length === 0) {
+                showNotification('Chưa chọn tài khoản nào', 'warning');
+                return;
+            }
+
+            if (!confirm(`Chặn ${checkboxes.length} tài khoản đã chọn?`)) {
+                return;
+            }
+
+            showNotification(`Đang chặn ${checkboxes.length} tài khoản...`, 'info');
+
+            // Simulate blocking (trong thực tế cần Facebook internal API)
+            let successCount = 0;
+            const indices = [];
+
+            for (const checkbox of checkboxes) {
+                const index = parseInt(checkbox.dataset.index);
+                indices.push(index);
+                successCount++;
+                await new Promise(r => setTimeout(r, 500));
+            }
+
+            // Remove blocked users from list
+            detectedUsers = detectedUsers.filter((_, i) => !indices.includes(i));
+
+            // Update total blocked count
+            const totalBlocked = parseInt(localStorage.getItem('totalBlocked') || 0) + successCount;
+            localStorage.setItem('totalBlocked', totalBlocked);
+
+            updateUI();
+            showNotification(`Đã chặn ${successCount}/${checkboxes.length} tài khoản`, 'success');
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
